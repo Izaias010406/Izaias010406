@@ -20,25 +20,47 @@ Meu objetivo é continuar evoluindo como desenvolvedor, aprimorando minhas habil
 
 <div align="center">
 
-<img src="https://github-stats-extended.vercel.app/api?username=Izaias010406&show_icons=true&theme=tokyonight&include_all_commits=true" height="180"/>
+📁 Meus repositórios públicos
 
-<img src="https://github-stats-extended.vercel.app/api/top-langs/?username=Izaias010406&layout=compact&theme=tokyonight&langs_count=10" height="180"/>
+<img src="https://img.shields.io/github/repos/Izaias010406?style=for-the-badge&label=Reposit%C3%B3rios&color=blue&logo=github" />
+
+📈 Desempenho e atividade
+
+<img height="180em" src="https://github-readme-stats.vercel.app/api?username=Izaias010406&show_icons=true&theme=tokyonight&include_all_commits=true&rank_icon=github"/>
+
+💻 Linguagens mais utilizadas
+
+<img height="180em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Izaias010406&layout=compact&theme=tokyonight&langs_count=10&custom_title=Linguagens%20mais%20utilizadas"/>
 
 </div>
 
-🔥 Contribuições
+🔥 Sequência atual de contribuições
 
 <div align="center">
 
-<img src="https://streak-stats.demolab.com?user=Izaias010406&theme=tokyonight&locale=pt_BR"/>
+<img src="https://streak-stats.demolab.com?user=Izaias010406&theme=tokyonight&locale=pt_BR&date_format=j%20M%5B%20de%20%5DY"/>
 
 </div>
 
 💻 Meus Projetos
 
-Confira meus repositórios e acompanhe minha evolução como desenvolvedor:
+Confira meus repositórios e acompanhe minha evolução como desenvolvedor.
 
-🔗 Acessar meus projetos no GitHub
+🔗 Acessar todos os meus projetos
+
+Principais áreas de desenvolvimento
+
+Desenvolvimento de aplicações em Java.
+
+Sistemas de gerenciamento empresarial.
+
+Controle de estoque e almoxarifado.
+
+Desenvolvimento de aplicações utilizando orientação a objetos.
+
+Integração com bancos de dados.
+
+Projetos acadêmicos e aplicações práticas.
 
 🎯 Objetivos profissionais
 
@@ -67,44 +89,5 @@ Construção de projetos cada vez mais completos e profissionais.
 🚀 "Transformando conhecimento em código e ideias em soluções."
 
 Obrigado por visitar meu perfil!
-
-</div>
-
-
-
-
-
-
-
-
-
-</div>
-
-
-
-
-💻 Projetos
-
-Aqui você encontrará meus projetos acadêmicos, experimentos e aplicações desenvolvidas durante minha jornada como programador.
-
-Estou sempre trabalhando para transformar conhecimento em soluções reais.
-
-🎯 Objetivos profissionais
-
-Aprofundar meus conhecimentos em Java.
-
-Desenvolver aplicações utilizando orientação a objetos.
-
-Aprimorar minhas habilidades em desenvolvimento de software.
-
-Trabalhar com bancos de dados e desenvolvimento de sistemas.
-
-Contribuir com projetos e evoluir profissionalmente na área de tecnologia.
-
-<div align="center">
-
-"A tecnologia transforma ideias em soluções."
-
-Obrigado pela visita ao meu perfil! 🚀
 
 </div>
