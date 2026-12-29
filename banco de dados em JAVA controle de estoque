@@ -1,0 +1,461 @@
+import java.io.*;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class Main {
+
+    static Scanner sc = new Scanner(System.in);
+    static ArrayList<Material> estoque = new ArrayList<>();
+
+    static final String ARQUIVO = "estoque.dat";
+
+    static class Material implements Serializable {
+        private static final long serialVersionUID = 1L;
+
+        String codigo;
+        String descricao;
+        String categoria;
+        String unidade;
+        String localizacao;
+        double quantidade;
+        double estoqueMinimo;
+
+        Material(String codigo, String descricao,
+                 String categoria, String unidade,
+                 String localizacao, double quantidade,
+                 double estoqueMinimo) {
+
+            this.codigo = codigo;
+            this.descricao = descricao;
+            this.categoria = categoria;
+            this.unidade = unidade;
+            this.localizacao = localizacao;
+            this.quantidade = quantidade;
+            this.estoqueMinimo = estoqueMinimo;
+        }
+    }
+
+    static class Movimentacao implements Serializable {
+        private static final long serialVersionUID = 1L;
+
+        String codigo;
+        String tipo;
+        double quantidade;
+        String data;
+        String observacao;
+
+        Movimentacao(String codigo, String tipo,
+                     double quantidade, String observacao) {
+
+            this.codigo = codigo;
+            this.tipo = tipo;
+            this.quantidade = quantidade;
+            this.observacao = observacao;
+
+            this.data = LocalDateTime.now().format(
+                DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")
+            );
+        }
+    }
+
+    static ArrayList<Movimentacao> historico = new ArrayList<>();
+
+    public static void main(String[] args) {
+
+        carregarDados();
+
+        int opcao;
+
+        do {
+            System.out.println("\n====================================");
+            System.out.println("       STOCKMASTER - ALMOXARIFADO");
+            System.out.println("====================================");
+            System.out.println("1 - Cadastrar material");
+            System.out.println("2 - Consultar estoque");
+            System.out.println("3 - Registrar entrada");
+            System.out.println("4 - Registrar saída");
+            System.out.println("5 - Realizar inventário");
+            System.out.println("6 - Estoque abaixo do mínimo");
+            System.out.println("7 - Histórico de movimentações");
+            System.out.println("8 - Pesquisar material");
+            System.out.println("0 - Sair");
+            System.out.println("====================================");
+
+            opcao = lerInt("Escolha uma opção: ");
+
+            switch (opcao) {
+                case 1 -> cadastrarMaterial();
+                case 2 -> consultarEstoque();
+                case 3 -> entradaMaterial();
+                case 4 -> saidaMaterial();
+                case 5 -> inventario();
+                case 6 -> estoqueMinimo();
+                case 7 -> consultarHistorico();
+                case 8 -> pesquisarMaterial();
+                case 0 -> {
+                    salvarDados();
+                    System.out.println("Sistema encerrado!");
+                }
+                default -> System.out.println("Opção inválida!");
+            }
+
+        } while (opcao != 0);
+    }
+
+    static void cadastrarMaterial() {
+
+        System.out.println("\n--- CADASTRO DE MATERIAL ---");
+
+        String codigo = lerTexto("Código: ");
+
+        if (buscar(codigo) != null) {
+            System.out.println("Código já cadastrado!");
+            return;
+        }
+
+        String descricao = lerTexto("Descrição: ");
+
+        System.out.println("\nCategoria:");
+        System.out.println("1 - Insumos");
+        System.out.println("2 - Manutenção");
+        System.out.println("3 - Elétrica");
+
+        int categoriaOpcao = lerInt("Selecione: ");
+
+        String categoria;
+
+        switch (categoriaOpcao) {
+            case 1 -> categoria = "INSUMOS";
+            case 2 -> categoria = "MANUTENCAO";
+            case 3 -> categoria = "ELETRICA";
+            default -> {
+                System.out.println("Categoria inválida!");
+                return;
+            }
+        }
+
+        String unidade = lerTexto("Unidade (UN, KG, MT, LT): ");
+        String localizacao = lerTexto("Localização: ");
+
+        double quantidade = lerDouble("Quantidade inicial: ");
+        double minimo = lerDouble("Estoque mínimo: ");
+
+        if (quantidade < 0 || minimo < 0) {
+            System.out.println("Valores não podem ser negativos!");
+            return;
+        }
+
+        Material material = new Material(
+            codigo, descricao, categoria,
+            unidade, localizacao, quantidade, minimo
+        );
+
+        estoque.add(material);
+
+        if (quantidade > 0) {
+            historico.add(new Movimentacao(
+                codigo, "ENTRADA INICIAL", quantidade,
+                "Cadastro do material"
+            ));
+        }
+
+        salvarDados();
+
+        System.out.println("Material cadastrado com sucesso!");
+    }
+
+    static void consultarEstoque() {
+
+        System.out.println("\n--- ESTOQUE GERAL ---");
+
+        if (estoque.isEmpty()) {
+            System.out.println("Nenhum material cadastrado.");
+            return;
+        }
+
+        for (Material m : estoque) {
+            exibirMaterial(m);
+        }
+    }
+
+    static void exibirMaterial(Material m) {
+
+        System.out.println("\nCódigo: " + m.codigo);
+        System.out.println("Descrição: " + m.descricao);
+        System.out.println("Categoria: " + m.categoria);
+        System.out.println("Quantidade: " + m.quantidade + " " + m.unidade);
+        System.out.println("Estoque mínimo: " + m.estoqueMinimo);
+        System.out.println("Localização: " + m.localizacao);
+
+        if (m.quantidade <= m.estoqueMinimo) {
+            System.out.println("STATUS: REPOSIÇÃO NECESSÁRIA");
+        } else {
+            System.out.println("STATUS: ESTOQUE NORMAL");
+        }
+
+        System.out.println("--------------------------------");
+    }
+
+    static void entradaMaterial() {
+
+        System.out.println("\n--- ENTRADA DE MATERIAL ---");
+
+        Material m = buscar(
+            lerTexto("Informe o código do material: ")
+        );
+
+        if (m == null) {
+            System.out.println("Material não encontrado!");
+            return;
+        }
+
+        double quantidade = lerDouble("Quantidade recebida: ");
+
+        if (quantidade <= 0) {
+            System.out.println("Quantidade inválida!");
+            return;
+        }
+
+        m.quantidade += quantidade;
+
+        historico.add(new Movimentacao(
+            m.codigo, "ENTRADA", quantidade,
+            "Recebimento de material"
+        ));
+
+        salvarDados();
+
+        System.out.println("Entrada registrada!");
+        System.out.println("Saldo atual: " + m.quantidade);
+    }
+
+    static void saidaMaterial() {
+
+        System.out.println("\n--- SAÍDA DE MATERIAL ---");
+
+        Material m = buscar(
+            lerTexto("Informe o código do material: ")
+        );
+
+        if (m == null) {
+            System.out.println("Material não encontrado!");
+            return;
+        }
+
+        double quantidade = lerDouble("Quantidade retirada: ");
+
+        if (quantidade <= 0) {
+            System.out.println("Quantidade inválida!");
+            return;
+        }
+
+        if (quantidade > m.quantidade) {
+            System.out.println("Estoque insuficiente!");
+            System.out.println("Disponível: " + m.quantidade);
+            return;
+        }
+
+        String motivo = lerTexto("Motivo da retirada: ");
+
+        m.quantidade -= quantidade;
+
+        historico.add(new Movimentacao(
+            m.codigo, "SAIDA", quantidade, motivo
+        ));
+
+        salvarDados();
+
+        System.out.println("Saída registrada!");
+        System.out.println("Saldo atual: " + m.quantidade);
+    }
+
+    static void inventario() {
+
+        System.out.println("\n--- INVENTÁRIO FÍSICO ---");
+
+        Material m = buscar(
+            lerTexto("Código do material: ")
+        );
+
+        if (m == null) {
+            System.out.println("Material não encontrado!");
+            return;
+        }
+
+        System.out.println("Saldo no sistema: " + m.quantidade);
+
+        double fisico = lerDouble("Quantidade contada: ");
+
+        if (fisico < 0) {
+            System.out.println("Quantidade inválida!");
+            return;
+        }
+
+        double diferenca = fisico - m.quantidade;
+
+        System.out.println("Diferença encontrada: " + diferenca);
+
+        if (diferenca == 0) {
+            System.out.println("Inventário sem divergências!");
+            return;
+        }
+
+        m.quantidade = fisico;
+
+        historico.add(new Movimentacao(
+            m.codigo, "AJUSTE INVENTARIO",
+            Math.abs(diferenca),
+            "Diferença física: " + diferenca
+        ));
+
+        salvarDados();
+
+        System.out.println("Inventário atualizado!");
+    }
+
+    static void estoqueMinimo() {
+
+        System.out.println("\n--- ALERTA DE ESTOQUE MÍNIMO ---");
+
+        boolean encontrou = false;
+
+        for (Material m : estoque) {
+
+            if (m.quantidade <= m.estoqueMinimo) {
+
+                exibirMaterial(m);
+                encontrou = true;
+            }
+        }
+
+        if (!encontrou) {
+            System.out.println("Todos os materiais estão com estoque normal.");
+        }
+    }
+
+    static void pesquisarMaterial() {
+
+        System.out.println("\n--- PESQUISAR MATERIAL ---");
+
+        String pesquisa = lerTexto("Digite código ou descrição: ")
+            .toLowerCase();
+
+        boolean encontrou = false;
+
+        for (Material m : estoque) {
+
+            if (m.codigo.toLowerCase().contains(pesquisa)
+                || m.descricao.toLowerCase().contains(pesquisa)) {
+
+                exibirMaterial(m);
+                encontrou = true;
+            }
+        }
+
+        if (!encontrou) {
+            System.out.println("Nenhum material encontrado.");
+        }
+    }
+
+    static void consultarHistorico() {
+
+        System.out.println("\n--- HISTÓRICO DE MOVIMENTAÇÕES ---");
+
+        if (historico.isEmpty()) {
+            System.out.println("Nenhuma movimentação registrada.");
+            return;
+        }
+
+        for (Movimentacao mov : historico) {
+
+            System.out.println("\nMaterial: " + mov.codigo);
+            System.out.println("Tipo: " + mov.tipo);
+            System.out.println("Quantidade: " + mov.quantidade);
+            System.out.println("Data: " + mov.data);
+            System.out.println("Observação: " + mov.observacao);
+            System.out.println("--------------------------------");
+        }
+    }
+
+    static Material buscar(String codigo) {
+
+        for (Material m : estoque) {
+
+            if (m.codigo.equalsIgnoreCase(codigo)) {
+                return m;
+            }
+        }
+
+        return null;
+    }
+
+    static void salvarDados() {
+
+        try (ObjectOutputStream out = new ObjectOutputStream(
+            new FileOutputStream(ARQUIVO))) {
+
+            out.writeObject(estoque);
+            out.writeObject(historico);
+
+        } catch (IOException e) {
+            System.out.println("Erro ao salvar dados: " + e.getMessage());
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    static void carregarDados() {
+
+        File arquivo = new File(ARQUIVO);
+
+        if (!arquivo.exists()) {
+            return;
+        }
+
+        try (ObjectInputStream in = new ObjectInputStream(
+            new FileInputStream(arquivo))) {
+
+            estoque = (ArrayList<Material>) in.readObject();
+            historico = (ArrayList<Movimentacao>) in.readObject();
+
+            System.out.println("Dados carregados com sucesso!");
+
+        } catch (IOException | ClassNotFoundException e) {
+            System.out.println("Erro ao carregar dados: " + e.getMessage());
+        }
+    }
+
+    static String lerTexto(String mensagem) {
+        System.out.print(mensagem);
+        return sc.nextLine().trim();
+    }
+
+    static int lerInt(String mensagem) {
+
+        while (true) {
+            try {
+                System.out.print(mensagem);
+                return Integer.parseInt(sc.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Digite um número inteiro válido!");
+            }
+        }
+    }
+
+    static double lerDouble(String mensagem) {
+
+        while (true) {
+            try {
+                System.out.print(mensagem);
+
+                return Double.parseDouble(
+                    sc.nextLine().trim().replace(",", ".")
+                );
+
+            } catch (NumberFormatException e) {
+                System.out.println("Digite uma quantidade válida!");
+            }
+        }
+    }
+}
