@@ -1,1 +1,9 @@
-Me chamo Izaias Aparecido da Silva, tenho 26 anos e sou natural de Santo André/SP. Concluí o ensino médio na escola Objetivo, e me formei em tecnólogo de Análise e desenvolvimento de sistemas pela USCS. Eu gosto muito de tecnologia e desenvolvo linhas de códigos em diversas linguagens que aprendi pela faculdade, como C#, C++, Java, JavaScript, HTML, Python, MYSQL, PHP, e também conhecimento em ChatGPT (inteligencia artificial) e graças a faculdade, possuo um conhecimento bacana sobre essa nova tecnologia que está em alta nos dias atuais. Tenho um vasto conhecimento através de pesquisas e aprendizagens em metodologias ágeis, e pretendo trabalhar na área da tecnologia onde considero meu maior ponto forte.
+# Olá! Eu sou Izaías 👋
+
+## Java
+
+![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Izaias010406&layout=compact&theme=tokyonight)
+
+## Estatísticas GitHub
+
+![GitHub Stats](https://github-readme-stats.vercel.app/api?username=Izaias010406&show_icons=true&theme=tokyonight)
