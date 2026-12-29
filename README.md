@@ -1,17 +1,74 @@
 👨‍💻 Olá! Eu sou Izaias
 
-Desenvolvedor de Software | Análise e Desenvolvimento de Sistemas
+Desenvolvedor de Software | Analista e Desenvolvedor de Sistemas
 
-Olá! Meu nome é Izaias, sou formado em Análise e Desenvolvimento de Sistemas e apaixonado por tecnologia e desenvolvimento de software.
+Sou formado em Análise e Desenvolvimento de Sistemas e apaixonado por tecnologia, programação e desenvolvimento de soluções.
 
-Tenho grande interesse pela linguagem Java, além de conhecimentos em outras linguagens que tive a oportunidade de estudar durante minha formação acadêmica, como C#, C++, PHP e Python.
+Tenho grande interesse pela linguagem Java, além de conhecimentos em C#, C++, PHP, Python e outras tecnologias adquiridas durante minha formação acadêmica.
 
-Estou sempre buscando aprimorar minhas habilidades, desenvolver novos projetos e expandir meus conhecimentos na área de tecnologia.
+Meu objetivo é continuar evoluindo como desenvolvedor, aprimorando minhas habilidades e transformando ideias em projetos reais.
 
 🚀 Tecnologias e Linguagens
 
 <div align="center">
 
+<img src="https://skillicons.dev/icons?i=java,cs,cpp,php,python,js,html,css,mysql,git,github,vscode,visualstudio" />
+
+</div>
+
+📊 Estatísticas do GitHub
+
+<div align="center">
+
+<img height="180em" src="https://github-readme-stats.vercel.app/api?username=Izaias010406&show_icons=true&theme=tokyonight&include_all_commits=true&count_private=true"/>
+
+<img height="180em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Izaias010406&layout=compact&theme=tokyonight&langs_count=10"/>
+
+</div>
+
+📈 Histórico de contribuições
+
+<div align="center">
+
+
+
+</div>
+
+💻 Meus Projetos
+
+Confira meus repositórios e acompanhe minha evolução como desenvolvedor:
+
+🔗 Acessar meus projetos no GitHub
+
+🎯 Objetivos profissionais
+
+Especialização em desenvolvimento Java.
+
+Desenvolvimento de aplicações utilizando POO.
+
+Aprimoramento em C#, Python e outras linguagens.
+
+Desenvolvimento de sistemas integrados a bancos de dados.
+
+Construção de projetos cada vez mais completos e profissionais.
+
+📫 Contato
+
+<div align="center">
+
+<a href="https://github.com/Izaias010406">
+<img src="https://img.shields.io/badge/GitHub-Izaias010406-181717?style=for-the-badge&logo=github"/>
+</a>
+
+</div>
+
+<div align="center">
+
+🚀 "Transformando conhecimento em código e ideias em soluções."
+
+Obrigado por visitar meu perfil!
+
+</div>
 
 
 
