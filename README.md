@@ -20,17 +20,17 @@ Meu objetivo é continuar evoluindo como desenvolvedor, aprimorando minhas habil
 
 <div align="center">
 
-<img height="180em" src="https://github-readme-stats.vercel.app/api?username=Izaias010406&show_icons=true&theme=tokyonight&include_all_commits=true&count_private=true"/>
+<img src="https://github-stats-extended.vercel.app/api?username=Izaias010406&show_icons=true&theme=tokyonight&include_all_commits=true" height="180"/>
 
-<img height="180em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Izaias010406&layout=compact&theme=tokyonight&langs_count=10"/>
+<img src="https://github-stats-extended.vercel.app/api/top-langs/?username=Izaias010406&layout=compact&theme=tokyonight&langs_count=10" height="180"/>
 
 </div>
 
-📈 Histórico de contribuições
+🔥 Contribuições
 
 <div align="center">
 
-
+<img src="https://streak-stats.demolab.com?user=Izaias010406&theme=tokyonight&locale=pt_BR"/>
 
 </div>
 
