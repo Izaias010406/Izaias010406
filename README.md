@@ -16,24 +16,27 @@ Meu objetivo é continuar evoluindo como desenvolvedor, aprimorando minhas habil
 
 </div>
 
-📊 Estatísticas do GitHub
+## 📊 Estatísticas do GitHub
 
 <div align="center">
 
-📁 Meus repositórios públicos
+### 📁 Repositórios públicos
 
-<img src="https://img.shields.io/github/repos/Izaias010406?style=for-the-badge&label=Reposit%C3%B3rios&color=blue&logo=github" />
+![Repos](https://img.shields.io/github/repo-count/Izaias010406?style=for-the-badge&label=Reposit%C3%B3rios&logo=github)
 
-📈 Desempenho e atividade
+### 📈 Desempenho e atividade
 
-<img height="180em" src="https://github-readme-stats.vercel.app/api?username=Izaias010406&show_icons=true&theme=tokyonight&include_all_commits=true&rank_icon=github"/>
+<img src="https://github-stats-extended.vercel.app/api?username=Izaias010406&show_icons=true&theme=tokyonight" height="180"/>
 
-💻 Linguagens mais utilizadas
+### 💻 Linguagens mais utilizadas
 
-<img height="180em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Izaias010406&layout=compact&theme=tokyonight&langs_count=10&custom_title=Linguagens%20mais%20utilizadas"/>
+<img src="https://github-stats-extended.vercel.app/api/top-langs/?username=Izaias010406&layout=compact&theme=tokyonight&langs_count=10" height="180"/>
+
+### 🔥 Sequência atual de contribuições
+
+<img src="https://streak-stats.demolab.com?user=Izaias010406&theme=tokyonight&locale=pt_BR"/>
 
 </div>
-
 🔥 Sequência atual de contribuições
 
 <div align="center">
