@@ -1,0 +1,179 @@
+TechSolutions/
+│
+├── Main.java
+├── Funcionario.java
+├── Departamento.java
+├── Produto.java
+├── Cliente.java
+├── Fornecedor.java
+└── Venda.java
+
+...
+
+public class Funcionario {
+
+    int id;
+    String nome;
+    String cargo;
+    String departamento;
+    double salario;
+
+    public Funcionario(int id, String nome,
+                       String cargo, String departamento,
+                       double salario) {
+
+        this.id = id;
+        this.nome = nome;
+        this.cargo = cargo;
+        this.departamento = departamento;
+        this.salario = salario;
+    }
+
+    public void exibirDados() {
+
+        System.out.println("ID: " + id);
+        System.out.println("Nome: " + nome);
+        System.out.println("Cargo: " + cargo);
+        System.out.println("Departamento: " + departamento);
+        System.out.println("Salário: R$ " + salario);
+    }
+}
+
+...
+
+public class Produto {
+
+    int codigo;
+    String nome;
+    int quantidade;
+    double preco;
+
+    public Produto(int codigo, String nome,
+                   int quantidade, double preco) {
+
+        this.codigo = codigo;
+        this.nome = nome;
+        this.quantidade = quantidade;
+        this.preco = preco;
+    }
+
+    public void exibirProduto() {
+
+        System.out.println("Código: " + codigo);
+        System.out.println("Produto: " + nome);
+        System.out.println("Estoque: " + quantidade);
+        System.out.println("Preço: R$ " + preco);
+    }
+}
+
+...
+
+public class Cliente {
+
+    int id;
+    String nome;
+    String email;
+    String telefone;
+
+    public Cliente(int id, String nome,
+                   String email, String telefone) {
+
+        this.id = id;
+        this.nome = nome;
+        this.email = email;
+        this.telefone = telefone;
+    }
+
+    public void exibirCliente() {
+
+        System.out.println("ID: " + id);
+        System.out.println("Nome: " + nome);
+        System.out.println("Email: " + email);
+        System.out.println("Telefone: " + telefone);
+    }
+}
+
+...
+
+import java.util.ArrayList;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        ArrayList<Funcionario> funcionarios = new ArrayList<>();
+        ArrayList<Produto> produtos = new ArrayList<>();
+        ArrayList<Cliente> clientes = new ArrayList<>();
+
+        // FUNCIONÁRIOS
+
+        funcionarios.add(new Funcionario(
+            1, "Carlos Henrique",
+            "Gerente", "Administrativo", 8500
+        ));
+
+        funcionarios.add(new Funcionario(
+            2, "Mariana Oliveira",
+            "Analista", "Financeiro", 4500
+        ));
+
+        funcionarios.add(new Funcionario(
+            3, "Roberto Silva",
+            "Almoxarife", "Logística", 3200
+        ));
+
+        // PRODUTOS
+
+        produtos.add(new Produto(
+            1001, "Notebook Dell", 25, 3500
+        ));
+
+        produtos.add(new Produto(
+            1002, "Monitor LG", 40, 1200
+        ));
+
+        produtos.add(new Produto(
+            1003, "Teclado Mecânico", 60, 250
+        ));
+
+        // CLIENTES
+
+        clientes.add(new Cliente(
+            1, "João Pereira",
+            "joao@email.com", "11999999999"
+        ));
+
+        clientes.add(new Cliente(
+            2, "Ana Costa",
+            "ana@email.com", "11888888888"
+        ));
+
+        // RELATÓRIO DA EMPRESA
+
+        System.out.println("================================");
+        System.out.println("       TECHSOLUTIONS LTDA");
+        System.out.println("================================");
+
+        System.out.println("\nFUNCIONÁRIOS CADASTRADOS:");
+
+        for (Funcionario f : funcionarios) {
+            f.exibirDados();
+            System.out.println("----------------");
+        }
+
+        System.out.println("\nPRODUTOS CADASTRADOS:");
+
+        for (Produto p : produtos) {
+            p.exibirProduto();
+            System.out.println("----------------");
+        }
+
+        System.out.println("\nCLIENTES CADASTRADOS:");
+
+        for (Cliente c : clientes) {
+            c.exibirCliente();
+            System.out.println("----------------");
+        }
+    }
+}
+
