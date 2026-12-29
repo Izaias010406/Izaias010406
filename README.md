@@ -37,18 +37,11 @@ Meu objetivo é continuar evoluindo como desenvolvedor, aprimorando minhas habil
 <img src="https://streak-stats.demolab.com?user=Izaias010406&theme=tokyonight&locale=pt_BR"/>
 
 </div>
-🔥 Sequência atual de contribuições
-
-<div align="center">
-
-<img src="https://streak-stats.demolab.com?user=Izaias010406&theme=tokyonight&locale=pt_BR&date_format=j%20M%5B%20de%20%5DY"/>
-
-</div>
 
 💻 Meus Projetos
 
 Confira meus repositórios e acompanhe minha evolução como desenvolvedor.
-
+...
 🔗 Acessar todos os meus projetos
 
 Principais áreas de desenvolvimento
@@ -76,7 +69,7 @@ Aprimoramento em C#, Python e outras linguagens.
 Desenvolvimento de sistemas integrados a bancos de dados.
 
 Construção de projetos cada vez mais completos e profissionais.
-
+...
 📫 Contato
 
 <div align="center">
